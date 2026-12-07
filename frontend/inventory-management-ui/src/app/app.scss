@@ -1,0 +1,10 @@
+.main {
+    display: flex;
+    // flex-direction: row;
+    min-height: 100vh;
+}
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+}

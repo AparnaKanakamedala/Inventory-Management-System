@@ -1,0 +1,19 @@
+<aside class="sidebar">
+    <nav class="sidebar-nav">
+        <ul class="nav-items">
+            <!-- <li><a href="#">Dashboard</a></li>
+            <li><a href="#">Products</a></li>
+            <li><a href="#">Inventory</a></li>
+            <li><a href="#">Suppliers</a></li>
+            <li><a href="#">Orders</a></li> -->
+            @for(item of navItems; track item.route){
+                <li class="list-item">
+                    <a [routerLink]="item.route">
+                        <span class="navigation-item">{{item.icon}}</span>
+                        <span class="navigation-item">{{item.label}}</span>
+                    </a>
+                </li>
+         }
+        </ul>
+    </nav>
+</aside>

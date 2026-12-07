@@ -1,0 +1,35 @@
+.sidebar {
+    display:flex;
+    width: 250px;
+    height: 100%;
+    background-color: #cddae7;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-shrink:0;
+
+}
+
+.sidebar-nav a{
+    display:flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    text-decoration: none;
+    border-radius: 8px;
+}
+.sidebar-nav a:hover{
+    background-color: #b0c4de;
+}
+.nav-items{
+    list-style: none;
+    width: 100%;
+    // padding: 0;
+    padding-top: 20px;
+    margin:0;
+    gap: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+}

@@ -1,0 +1,19 @@
+services:
+  product-db:
+    image: postgres:17
+    container_name: inventory-product-db
+    environment:
+      POSTGRES_DB: inventory_product
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    ports:
+      - "5435:5432"
+    volumes:
+      - product-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U inventory -d inventory_product"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+volumes:
+  product-db-data:

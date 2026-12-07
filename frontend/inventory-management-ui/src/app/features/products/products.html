@@ -1,0 +1,108 @@
+<!-- <p>products works!</p> -->
+ <main>
+    <div class="products-container">
+        <h1>Products</h1>
+        <h2>Manage your product inventory</h2>
+        <button
+            class="add-product-button"
+            (click) = "showAddForm = !showAddForm">
+            Add Product
+        </button>
+
+        @if(showAddForm){
+            <div class="add-product-form">
+                <h2>Add New Product</h2>
+                <!-- <p>Add Product form goes here.</p> -->
+                 <form [formGroup] = "productForm"
+                 (ngSubmit)="createProduct()">
+                    <div class="form-field">
+                        <label for="sku">SKU</label>
+                        <input
+                        id="sku"
+                        type="text"
+                        formControlName="sku"
+                        placeholder="Enter Product sku"/>
+                        @if (productForm.controls.sku.touched &&
+                        productForm.controls.sku.invalid) {
+                            <p class="error-message">SKU is required</p>
+                        }
+                    </div>
+                    <div class="form-field">
+                        <label for="name">Product Name</label>
+                        <input
+                            id="name"
+                            type="text"
+                            formControlName="name"
+                            placeholder="Enter product name"
+                        />
+                        @if (productForm.controls.name.touched &&
+                            productForm.controls.name.invalid) {
+                            <p class="error-message">Product name is required.</p>
+                        }
+                    </div>
+                    <div class="form-field">
+                        <label for="description">Description</label>
+                        <textarea
+                            id="description"
+                            formControlName="description"
+                            placeholder="Enter product description">
+                        </textarea>
+                    </div>
+                    <div class="form-field">
+                        <label for="price">Price</label>
+                        <input
+                            id="price"
+                            type="number"
+                            formControlName="price"
+                            placeholder="Enter product price"
+                            min="0.01"
+                            step="0.01"
+                        />
+                        @if (productForm.controls.price.touched &&
+                            productForm.controls.price.hasError('required')) {
+                            <p class="error-message">Price is required.</p>
+                        }
+                        @if (productForm.controls.price.touched &&
+                            productForm.controls.price.hasError('min')) {
+                            <p class="error-message">Price must be greater than zero.</p>
+                        }
+                    </div>
+                    <button type="submit" [disabled]="productForm.invalid">
+                        Create Product
+                    </button>
+                 </form>
+            </div>
+        }
+
+        <div class="product-list">
+            <table>
+                <thead>
+                    <tr>
+                        <th class="table-cell">Product Name</th>
+                        <th class="table-cell">SKU</th>
+                        <th class="table-cell">Description</th>
+                        <th class="table-cell">Price</th>
+                        <th class="table-cell">Status</th>
+                        <th class="table-cell">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Sample product rows -->
+                        @for(product of products; track product.sku){
+                        <tr>
+                                <td class="table-cell">{{ product.name }}</td>
+                                <td class="table-cell">{{ product.sku }}</td>
+                                <td class="table-cell">{{ product.description }}</td>
+                                <td class="table-cell">{{ product.price}}</td>
+                                <td class="table-cell">{{ product.active }}</td>
+                            <td class="table-cell">
+                                <button class="edit-button">Edit</button>
+                                <button class="delete-button">Delete</button>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
